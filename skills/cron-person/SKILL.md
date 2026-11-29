@@ -4,13 +4,17 @@ description: Use when operating cron-person to approve .cronrc files, inspect ta
 author: alexgorbatchev
 metadata:
   created_on: 2026-10-14 17:33
-  last_modified: 2026-11-22 14:18
+  last_modified: 2026-11-29 09:55
   status: current
 ---
 
 Use `AGENT=1 cron-person` for compact output. Inspect the exact `.cronrc` commands and environment, validate the file, and approve only the intended contents before installing or executing tasks.
 
 Read [setup](references/setup.md) for global flags, state, schedules, environment, and exits; [directories](references/directories.md) for approval and status; [tasks](references/tasks.md) for listing and execution; [crontab](references/crontab.md) for installation and removal; [hooks](references/hooks.md) for prompt integration; [completion](references/completion.md) for shell scripts; and [help](references/help.md) for every generated help query.
+
+## Install the skill
+
+Run `cron-person skill install <dir>` to fetch the configured skill and its companion files using Git. It creates missing parent directories, rejects an existing `<dir>/cron-person`, and prints `installed: <path>` on success. Run `cron-person help skill install` for argument help.
 
 ## Workflow
 

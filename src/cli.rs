@@ -8,6 +8,7 @@ use cli_command_kit::{
 use std::path::PathBuf;
 pub fn help_options() -> HelpOptions {
     HelpOptions {
+        disable_completion: true,
         skill: Some(
             cli_command_kit::SkillSource::new("alexgorbatchev/cron-person-cli", "main")
                 .expect("the fixed skill source names a GitHub repository"),
