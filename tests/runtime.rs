@@ -169,10 +169,18 @@ async fn runner_actual_environment_child_failure_and_cancelled_descendants() {
     assert!(matches!(result, Err(cron_person_cli::Error::Cancelled)));
     let pid: i32 = fs::read_to_string(marker).unwrap().trim().parse().unwrap();
     // A killed orphan may await init reaping; it must never remain running.
-    let stat = fs::read_to_string(format!("/proc/{pid}/stat"));
-    if let Ok(stat) = stat {
-        assert_eq!(stat.split(") ").nth(1).unwrap().chars().next(), Some('Z'));
+    // SIGKILL reaches the orphan asynchronously, so allow it a bounded moment to die.
+    let mut state = None;
+    for _ in 0..200 {
+        state = fs::read_to_string(format!("/proc/{pid}/stat"))
+            .ok()
+            .and_then(|stat| stat.split(") ").nth(1).and_then(|rest| rest.chars().next()));
+        if matches!(state, None | Some('Z')) {
+            break;
+        }
+        tokio::time::sleep(Duration::from_millis(10)).await;
     }
+    assert!(matches!(state, None | Some('Z')), "orphan state {state:?}");
     fs::write(dir.join(".cronrc"), "SHELL=/does/not/exist\n@daily true\n").unwrap();
     store.allow(&dir).unwrap();
     assert!(matches!(
