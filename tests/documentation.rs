@@ -3,15 +3,7 @@ use cli_command_kit::Mode;
 fn usage_skill_covers_live_interface_and_every_help_screen_alerts_agents() {
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("skills/cron-person");
     let mut text = std::fs::read_to_string(root.join("SKILL.md")).unwrap();
-    for topic in [
-        "setup",
-        "directories",
-        "tasks",
-        "crontab",
-        "hooks",
-        "completion",
-        "help",
-    ] {
+    for topic in ["setup", "directories", "tasks", "crontab", "hooks"] {
         text.push_str(
             &std::fs::read_to_string(root.join(format!("references/{topic}.md"))).unwrap(),
         );

@@ -1,6 +1,6 @@
 ---
 created_on: 2026-10-14 17:33
-last_modified: 2026-10-14 17:33
+last_modified: 2026-12-16 05:38
 status: current
 ---
 
@@ -10,7 +10,7 @@ status: current
 
 `cron-person exec <dir> [--] <command>...` and `cron-person task run <dir> [--] <command>...` require an approved directory and one or more command strings. Multiple strings are joined with single spaces; pass the entire opaque shell command as one quoted argument to preserve its original argument boundaries. `--` separates command input from CLI options.
 
-Execution checks approval before shell effects, runs in dir, inherits standard streams/environment, and applies `.cronrc` assignments plus CRON_PERSON_DIR and CRON_PERSON_CRONRC. The file's nonempty SHELL selects the interpreter; otherwise inherited SHELL or the system shell is used. Child failure returns CLI exit 1. SIGINT/SIGTERM cancellation received by the wrapper terminates its child shell process group and returns 130. Interactive stdin uses native foreground terminal handoff and restoration.
+Execution checks approval before shell effects, runs in dir, inherits standard streams/environment, and applies `.cronrc` assignments plus CRON_PERSON_DIR and CRON_PERSON_CRONRC. The file's nonempty SHELL selects the interpreter; otherwise inherited SHELL or the system shell is used. Child failure returns CLI exit 1. SIGINT/SIGTERM cancellation received by the wrapper terminates its child shell process group and returns 130.
 
 ```sh
 cron-person exec ./project -- 'printf "%s\n" "$VALUE" | sort > result.txt'
